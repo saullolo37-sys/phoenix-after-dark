@@ -99,6 +99,12 @@ h2{font-size:clamp(40px,9vw,62px);margin-bottom:10px}
 .spot p{color:var(--muted);margin:0;font-size:15.5px;flex:1}
 .spot .meta{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
 .spot .meta b{color:var(--ink);font-weight:700}
+.spot.is-featured{border-color:rgba(255,179,71,.65);background:linear-gradient(180deg,#3d1f56,var(--card))}
+.featured-badge{align-self:flex-start;background:linear-gradient(92deg,var(--gold),var(--orange));color:#2a1200;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.spot .event{background:rgba(255,179,71,.1);border:1px solid rgba(255,179,71,.4);border-radius:14px;padding:13px 15px;font-size:15px;color:var(--muted)}
+.spot .event b{color:var(--gold)}
+.spot .event .best{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.spot .meta a{color:var(--teal);font-weight:700;text-underline-offset:3px}
 .empty{grid-column:1/-1;text-align:center;padding:44px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
 
 /* ROUTES */
@@ -165,7 +171,7 @@ footer .sources{margin-top:14px;line-height:2}
       <a class="btn btn-ghost" href="https://saullolo37-sys.github.io/twerk/" target="_blank" rel="noopener">Meet someone on Twerk — free</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b>28</b>real spots</div>
+      <div class="stat"><b>29</b>real spots</div>
       <div class="stat"><b>3</b>nightlife districts</div>
       <div class="stat"><b>2 AM</b>Arizona last call*</div>
     </div>
@@ -319,7 +325,8 @@ footer .sources{margin-top:14px;line-height:2}
       <a href="https://industrystandardaz.com/" target="_blank" rel="noopener">Industry Standard</a>,
       <a href="https://drinkatdevils.com/faqs/" target="_blank" rel="noopener">Devil's Hideaway</a>,
       <a href="https://www.mabelsonmain.com/" target="_blank" rel="noopener">The Beverly on Main</a> and
-      <a href="https://revoluciontacosphx.com/" target="_blank" rel="noopener">Revolución Tacos + Cantina</a>.
+      <a href="https://revoluciontacosphx.com/" target="_blank" rel="noopener">Revolución Tacos + Cantina</a> and
+      <a href="https://thunderbirdloungephx.com/" target="_blank" rel="noopener">Thunderbird Lounge</a>.
     </p>
     <p>Photos: Phoenix skyline at sunset; Roosevelt Row mural (Visit Phoenix); Old Town Scottsdale Main Street; Mill Avenue bridge, Tempe.</p>
   </footer>
@@ -335,6 +342,7 @@ footer .sources{margin-top:14px;line-height:2}
 
 <script>
 var SPOTS=[
+ {name:"Thunderbird Lounge",area:"melrose",areaLabel:"Melrose District",featured:true,cats:["bars","music","cocktails","games"],tags:["70s-themed bar","Arcade games","21+"],desc:"A 70s-themed neighborhood bar in the heart of the Melrose District — classic arcade games, inventive cocktails, live music and DJs, plus a back patio to cool off on. The kind of place that turns a casual drink into a whole night.",event:"<b>2nd Annual Yule Ball — Saturday, December 26th, 7 PM.</b> Magical vendors, trivia, a costume contest, themed drinks, wizard's chess, photo booths and DJs. Formal wear and cosplay encouraged. It's a ticketed event — check their site for tickets before you go.",meta:"<b>710 W Montecito Ave</b> · Mon–Fri 4 PM–2 AM, Sat–Sun noon–2 AM (closed Dec 25 &amp; Jan 1) · 21+<br><a href=\"https://thunderbirdloungephx.com/\" target=\"_blank\" rel=\"noopener\">thunderbirdloungephx.com</a> · @thunderbirdloungephx"},
  {name:"Cobra Arcade Bar",area:"downtown",areaLabel:"Roosevelt Row",cats:["bars","games"],tags:["Arcade games","Pinball","21+"],desc:"A room lit by vintage arcade cabinets and pinball machines, with themed cocktails and local beer. Go early on weekends for your pick of games.",meta:"<b>801 N 2nd St</b> · Open daily from 4 PM, last call 2 AM"},
  {name:"Crescent Ballroom",area:"downtown",areaLabel:"Downtown",cats:["music"],tags:["Live music","Indie & punk","Dance nights"],desc:"Downtown's beloved mid-size room where local openers share the stage with touring indie, alternative, punk and hip-hop acts. Dinner and drinks before the show.",meta:"<b>308 N 2nd Ave</b> · Mostly 21+ — check your show"},
  {name:"Valley Bar",area:"downtown",areaLabel:"Downtown",cats:["music","bars"],tags:["Basement venue","DJs","Game room"],desc:"Down an alley and down the stairs: a basement music hall, the Rose Room and a game room. Live bands, hip-hop, funk, soul and Latin DJ nights.",meta:"<b>130 N Central Ave</b> (alley entrance) · Check the calendar"},
@@ -366,7 +374,7 @@ var SPOTS=[
 ];
 
 var CATS=[["all","All vibes"],["music","🎸 Live music"],["dancing","💃 Dancing"],["cocktails","🍸 Cocktails"],["dive","🍺 Dive & chill"],["brewery","🌾 Breweries"],["bars","🌙 Bars"],["food","🌮 Late food"]];
-var AREAS=[["all","All areas"],["downtown","Downtown & Roosevelt"],["scottsdale","Old Town Scottsdale"],["tempe","Tempe"]];
+var AREAS=[["all","All areas"],["downtown","Downtown & Roosevelt"],["scottsdale","Old Town Scottsdale"],["tempe","Tempe"],["melrose","Melrose"]];
 var state={cat:"all",area:"all",q:""};
 
 function chips(el,items,key){
@@ -381,7 +389,7 @@ function matches(s){
   if(state.cat!=="all"&&s.cats.indexOf(state.cat)===-1)return false;
   if(state.area!=="all"&&s.area!==state.area)return false;
   if(state.q){
-    var hay=(s.name+" "+s.areaLabel+" "+s.desc+" "+s.tags.join(" ")).toLowerCase();
+    var hay=(s.name+" "+s.areaLabel+" "+s.desc+" "+(s.event||"")+" "+s.tags.join(" ")).toLowerCase();
     if(hay.indexOf(state.q)===-1)return false;
   }
   return true;
@@ -400,10 +408,12 @@ function render(){
   }
   grid.innerHTML=list.map(function(s){
     var i=SPOTS.indexOf(s);
-    return '<article class="spot" id="spot-'+i+'">'
+    return '<article class="spot'+(s.featured?" is-featured":"")+'" id="spot-'+i+'">'
+      +(s.featured?'<span class="featured-badge">⭐ Featured spot</span>':"")
       +'<div class="top"><h3>'+s.name+'</h3><span class="area-label">'+s.areaLabel+'</span></div>'
       +'<div class="tags">'+s.tags.map(function(t,j){return '<span class="tag'+(j===1?" pink":j===2?" teal":"")+'">'+t+'</span>';}).join("")+'</div>'
       +'<p>'+s.desc+'</p>'
+      +(s.event?'<div class="event"><span class="best">Best night</span>'+s.event+'</div>':"")
       +'<div class="meta">'+s.meta+'</div></article>';
   }).join("");
 }
